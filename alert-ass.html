@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alert | Prompt Ass</title>
+    <style>
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            margin: 0;
+            gap: 50px;
+        }
+
+        button {
+            height: 50px;
+            width: 200px;
+            background: linear-gradient(#499b54, #7ac86c);
+            color: aliceblue;
+            font-size: 18px;
+            border-radius: 4px;
+            border: 1px solid lightgreen;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.3);
+            transition: all 1s ease;
+        }
+
+        button:hover {
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+    <button onclick="login()">Login</button>
+    <button onclick="deleteAccount()">Poof Account</button>
+    <button onclick="changeUsername()">Pick a New Name</button>
+    <h1 id="userName"></h1>
+    </main>
+</body>
+</html>
+<script>
+    function login() {
+            let successMessage = 'Login Successful'
+                alert(successMessage)
+    }
+    // ALERT Methods
+    // alert('JS is fire, aint it?')
+    // let successMessage = 'Login Successful'
+    // alert(successMessage)
+
+    // confirm
+    function deleteAccount() {
+        let confirmPrompt = confirm('Are you sure you want to poof your account?')
+        console.log(confirmPrompt);
+        if (confirmPrompt){
+            alert('Your account has been poofed successfully')
+        }  
+    }
+    
+    // prompt
+    function changeUsername() {
+        let currentUserName ='Kenny'
+        let nameDisplay = document.getElementById('userName')
+        nameDisplay.innerHtml = `Welcome ${currentUserName}`
+       let namePrompt = prompt('What do you want to edit your name to be', currentUserName)
+       console.log(namePrompt);   
+       if (namePrompt.toLowerCase().trim === currentUserName.toLowerCase || !namePrompt ) {
+        alert('please make a valid change to the username')
+       }
+       else{
+        alert('Username changed successfully')
+        let currentUserName = namePrompt.trim()[0].toUpperCase() + namePrompt.trim().slice(1).toLowerCase();
+        nameDisplay.innerHTML = `Welcome ${currentUserName}`
+       }
+    }
+</script>
